@@ -87,8 +87,8 @@ export function optimizeCost(
   let afterBatch = afterCaching;
 
   if (
-    recommendedModel.batchInputPerMTok !== undefined &&
-    recommendedModel.batchOutputPerMTok !== undefined
+    recommendedModel.batchInputPerMTok != null &&
+    recommendedModel.batchOutputPerMTok != null
   ) {
     const batchShare = batchEligibleShare;
 
