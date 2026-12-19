@@ -45,7 +45,8 @@ describe("pricing catalogue", () => {
     const providers = new Set(PRICES.map((p) => p.provider));
     for (const provider of providers) {
       const rows = PRICES.filter((p) => p.provider === provider);
-      const input = (tier: string) => rows.find((r) => r.tier === tier)!.inputPerMTok;
+      const input = (tier: string): number =>
+        rows.find((r) => r.tier === tier)?.inputPerMTok ?? Number.NaN;
       expect(input("flagship")).toBeGreaterThanOrEqual(input("mid"));
       expect(input("mid")).toBeGreaterThanOrEqual(input("small"));
     }
@@ -56,4 +57,3 @@ describe("pricing catalogue", () => {
     expect(getPrice("does-not-exist")).toBeUndefined();
   });
 });
-
